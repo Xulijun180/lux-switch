@@ -1,0 +1,15 @@
+[package]
+name = "lux_agent"
+version = "0.5.0"
+edition = "2021"
+[lib]
+crate-type = ["cdylib"]
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+json5 = "0.4"
+json-five = "0.3.1"
+toml_edit = "0.25"
+[profile.release]
+strip = true
+opt-level = "s"
+lto = true
